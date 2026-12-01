@@ -33,6 +33,33 @@ h2 {
     gap: 10px;
 }
 
+.bgg-search-bar {
+    align-items: center;
+}
+
+.bgg-search-bar input {
+    flex: 1 1 auto;
+    min-width: 0;
+}
+
+.bgg-credit-row {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 8px;
+}
+
+.bgg-credit {
+    display: block;
+    width: 150px;
+    line-height: 0;
+}
+
+.bgg-credit img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
 .search-results {
     margin-top: 20px;
     background: rgba(0, 0, 0, 0.2);
@@ -143,3 +170,4 @@ a.player-tag {
     color: inherit;
     text-decoration: none;
 }
+

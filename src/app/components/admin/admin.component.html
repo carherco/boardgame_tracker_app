@@ -57,10 +57,15 @@
 
         <section class="glass-panel admin-card">
             <h2>Gestión de Juegos (BGG)</h2>
-            <div class="search-bar">
+            <div class="search-bar bgg-search-bar">
                 <input type="text" [(ngModel)]="gameSearchQuery" placeholder="Buscar en BoardGameGeek..."
                     (keyup.enter)="onSearchGames()">
                 <button class="btn-secondary" (click)="onSearchGames()">Buscar</button>
+            </div>
+            <div class="bgg-credit-row">
+                <a class="bgg-credit" href="https://boardgamegeek.com" target="_blank" rel="noopener noreferrer" aria-label="Powered by BoardGameGeek; abrir BoardGameGeek">
+                    <img src="assets/powered-by-bgg-logos/Color/SVG/powered-by-bgg-rgb.svg" alt="Powered by BoardGameGeek">
+                </a>
             </div>
 
             <div class="form-group" style="margin-top: 12px;">

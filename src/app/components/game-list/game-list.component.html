@@ -15,7 +15,7 @@
         <input type="text" [(ngModel)]="searchTerm" (ngModelChange)="applyFilters()" placeholder="¿A qué quieres jugar hoy?">
       </div>
     </div>
-    
+
     <button class="filters-toggle" (click)="filtersOpen = !filtersOpen">
       <span>⚙️ Filtros avanzados</span>
       <span class="filters-toggle-indicator">{{ filtersOpen ? '▲' : '▼' }}</span>
@@ -123,7 +123,7 @@
               {{game.bestPlayers}}
             </span>
           </div>
-          
+
           <!-- Dueños y Sedes -->
           <div class="ownership-info" *ngIf="(game.owners && game.owners.length > 0) || (game.locations && game.locations.length > 0)">
             <div class="owner-list" *ngIf="game.owners && game.owners.length > 0">

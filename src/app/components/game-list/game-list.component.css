@@ -197,7 +197,7 @@
 }
 
 .filter-item-toggle {
-  grid-column: 1 / -1; 
+  grid-column: 1 / -1;
   margin-top: 15px;
   display: flex;
   justify-content: flex-start; /* Alinear a la izquierda para que sea más natural */
@@ -235,7 +235,7 @@
 @media (max-width: 600px) {
   .game-grid { grid-template-columns: repeat(2, 1fr); }
   .page-header h1 { font-size: 2.2rem; }
-  .filters-row { 
+  .filters-row {
     grid-template-columns: 1fr; /* Una columna en móvil para que no se amontone */
     gap: 20px;
   }
