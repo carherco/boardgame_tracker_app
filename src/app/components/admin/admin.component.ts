@@ -23,7 +23,8 @@ export class AdminComponent implements OnInit {
   // Player management
   players: Player[] = [];
   playerSearch: string = '';
-  newPlayer = { name: '', phone: '', membershipId: '', favoriteGames: '' };
+  newPlayer = { name: '', fullName: '', phone: '', membershipId: '', favoriteGames: '' };
+  nameManuallyEdited = false;
   bggError: string = '';
   shifts: { name: string, date: string, time: string }[] = [];
 
@@ -83,7 +84,7 @@ export class AdminComponent implements OnInit {
   }
   // Create a new player from the admin form
   onCreatePlayer(): void {
-    if (!this.newPlayer.phone || !this.newPlayer.name) {
+    if (!this.newPlayer.phone || !this.newPlayer.name || !this.newPlayer.fullName) {
       // Optionally add user feedback
       return;
     }
@@ -91,16 +92,25 @@ export class AdminComponent implements OnInit {
       this.newPlayer.phone,
       this.newPlayer.name,
       this.newPlayer.favoriteGames,
-      this.newPlayer.membershipId
+      this.newPlayer.membershipId,
+      this.newPlayer.fullName
     ).subscribe(res => {
       // If API returns a Player object, add it to the local list
       if ((res as any).id) {
         this.players = [...this.players, res as Player];
       }
       // Reset the form fields
-      this.newPlayer = { name: '', phone: '', membershipId: '', favoriteGames: '' };
+      this.newPlayer = { name: '', fullName: '', phone: '', membershipId: '', favoriteGames: '' };
+      this.nameManuallyEdited = false;
     });
   }
+
+  onFullNameChange(fullName: string): void {
+    if (!this.nameManuallyEdited) {
+      this.newPlayer.name = fullName;
+    }
+  }
+
   get filteredPlayers(): Player[] {
     if (!this.playerSearch) return [];
     const term = this.playerSearch.toLowerCase();

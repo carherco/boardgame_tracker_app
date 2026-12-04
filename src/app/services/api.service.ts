@@ -17,8 +17,8 @@ export class ApiService {
   }
 
 
-  identify(phone: string, name?: string, favoriteGames?: string, membershipId?: string): Observable<Player | { status: string }> {
-    return this.http.post<Player | { status: string }>(`${this.apiUrl}/identify`, { phone, name, favoriteGames, membershipId });
+  identify(phone: string, name?: string, favoriteGames?: string, membershipId?: string, fullName?: string): Observable<Player | { status: string }> {
+    return this.http.post<Player | { status: string }>(`${this.apiUrl}/identify`, { phone, name, favoriteGames, membershipId, fullName });
   }
 
 

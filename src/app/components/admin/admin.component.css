@@ -33,6 +33,40 @@ h2 {
     gap: 10px;
 }
 
+.shift-item-row {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) minmax(0, 1fr) auto;
+    gap: 8px;
+    align-items: center;
+    margin-bottom: 8px;
+}
+
+.shift-item-row input {
+    min-width: 0;
+}
+
+.shift-name-input:focus {
+    border-color: #a5b4fc;
+    background: rgba(15, 23, 42, 0.9);
+    box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.25);
+}
+
+.shift-item-row button {
+    width: 44px;
+    min-height: 44px;
+    padding: 8px;
+}
+
+@media (max-width: 600px) {
+    .shift-item-row {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 44px;
+    }
+
+    .shift-name-input {
+        grid-column: 1 / -1;
+    }
+}
+
 .bgg-search-bar {
     align-items: center;
 }

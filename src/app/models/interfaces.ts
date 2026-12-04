@@ -10,6 +10,7 @@ export interface Player {
   id: number;
   membershipId: string;
   name: string;
+  fullName: string;
   phone: string;
   isAdmin: boolean;
   isApproved: boolean;
