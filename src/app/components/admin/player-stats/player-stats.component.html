@@ -25,20 +25,28 @@
     <!-- RESUMEN -->
     <section class="summary-grid">
       <div class="glass-panel summary-card">
-        <span class="summary-value">{{stats.summary.registeredPlayers}}</span>
-        <span class="summary-label">Registrados</span>
-      </div>
-      <div class="glass-panel summary-card">
         <span class="summary-value">{{stats.summary.playersWithAttendance}}</span>
         <span class="summary-label">Han venido a algún evento</span>
       </div>
       <div class="glass-panel summary-card">
-        <span class="summary-value">{{stats.summary.playersNeverAttended}}</span>
-        <span class="summary-label">Aún no han venido</span>
+        <span class="summary-value">{{stats.summary.averageAttendees}}</span>
+        <span class="summary-label">Jugadores por evento</span>
       </div>
       <div class="glass-panel summary-card">
-        <span class="summary-value">{{stats.summary.averageAttendees}}</span>
-        <span class="summary-label">Asistentes por evento</span>
+        <span class="summary-value">{{stats.summary.totalDifferentGamesPlayed}}</span>
+        <span class="summary-label">Juegos distintos jugados</span>
+      </div>
+      <div class="glass-panel summary-card">
+        <span class="summary-value">{{stats.summary.averageDifferentGamesPerEvent}}</span>
+        <span class="summary-label">Juegos por evento</span>
+      </div>
+      <div class="glass-panel summary-card">
+        <span class="summary-value">{{stats.summary.totalSessions}}</span>
+        <span class="summary-label">Partidas jugadas</span>
+      </div>
+      <div class="glass-panel summary-card">
+        <span class="summary-value">{{stats.summary.averageSessionsPerEvent}}</span>
+        <span class="summary-label">Partidas por evento</span>
       </div>
     </section>
 

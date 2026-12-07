@@ -95,12 +95,13 @@ export interface EventAttendanceStats {
 
 export interface PlayersStats {
   summary: {
-    registeredPlayers: number;
     playersWithAttendance: number;
-    playersNeverAttended: number;
-    playersWithSessions: number;
     totalEvents: number;
     averageAttendees: number;
+    totalDifferentGamesPlayed: number;
+    averageDifferentGamesPerEvent: number;
+    totalSessions: number;
+    averageSessionsPerEvent: number;
   };
   rankings: {
     events: PlayerRankingEntry[];
