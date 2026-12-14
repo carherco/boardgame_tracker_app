@@ -117,6 +117,8 @@
                         placeholder="Catan, Terraforming Mars" /></div>
                 <button type="submit" class="btn-primary">Dar de Alta</button>
             </form>
+            <div class="bgg-error player-success" *ngIf="createPlayerSuccess">{{createPlayerSuccess}}</div>
+            <div class="bgg-error" *ngIf="createPlayerError">⚠️ {{createPlayerError}}</div>
         </section>
 
         <!-- Buscador de jugadores -->

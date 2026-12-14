@@ -30,6 +30,10 @@ export class ApiService {
     return this.http.get<Player[]>(`${this.apiUrl}/players`);
   }
 
+  createPlayer(adminPhone: string, player: { phone: string, name: string, fullName: string, membershipId: string, favoriteGames?: string }): Observable<Player> {
+    return this.http.post<Player>(`${this.apiUrl}/players`, { admin_phone: adminPhone, ...player });
+  }
+
   approvePlayer(adminPhone: string, playerPhone: string): Observable<any> {
     return this.http.post(`${this.apiUrl}/players/approve`, {
       admin_phone: adminPhone,

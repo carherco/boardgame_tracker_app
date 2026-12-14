@@ -25,6 +25,8 @@ export class AdminComponent implements OnInit {
   playerSearch: string = '';
   newPlayer = { name: '', fullName: '', phone: '', membershipId: '', favoriteGames: '' };
   nameManuallyEdited = false;
+  createPlayerError = '';
+  createPlayerSuccess = '';
   bggError: string = '';
   shifts: { name: string, date: string, time: string }[] = [];
 
@@ -84,24 +86,25 @@ export class AdminComponent implements OnInit {
   }
   // Create a new player from the admin form
   onCreatePlayer(): void {
-    if (!this.newPlayer.phone || !this.newPlayer.name || !this.newPlayer.fullName) {
-      // Optionally add user feedback
+    this.createPlayerError = '';
+    this.createPlayerSuccess = '';
+    if (!this.newPlayer.phone || !this.newPlayer.name || !this.newPlayer.fullName || !this.newPlayer.membershipId) {
+      this.createPlayerError = 'Rellena nombre completo, nombre, teléfono y número de socio';
       return;
     }
-    this.api.identify(
-      this.newPlayer.phone,
-      this.newPlayer.name,
-      this.newPlayer.favoriteGames,
-      this.newPlayer.membershipId,
-      this.newPlayer.fullName
-    ).subscribe(res => {
-      // If API returns a Player object, add it to the local list
-      if ((res as any).id) {
-        this.players = [...this.players, res as Player];
+    const admin = this.auth.getCurrentUser();
+    if (!admin) return;
+    this.api.createPlayer(admin.phone, this.newPlayer).subscribe({
+      next: player => {
+        this.players = [...this.players, player];
+        this.createPlayerSuccess = `${player.name} dado de alta ✅`;
+        this.newPlayer = { name: '', fullName: '', phone: '', membershipId: '', favoriteGames: '' };
+        this.nameManuallyEdited = false;
+        setTimeout(() => this.createPlayerSuccess = '', 3000);
+      },
+      error: err => {
+        this.createPlayerError = err.error?.error || 'Error al dar de alta el jugador';
       }
-      // Reset the form fields
-      this.newPlayer = { name: '', fullName: '', phone: '', membershipId: '', favoriteGames: '' };
-      this.nameManuallyEdited = false;
     });
   }
 
