@@ -141,7 +141,8 @@
   font-size: 0.9rem;
 }
 
-.game-location-select select {
+.game-location-select select,
+.game-location-select input {
   width: 100%;
   padding: 9px 10px;
   border: 1px solid var(--glass-border);

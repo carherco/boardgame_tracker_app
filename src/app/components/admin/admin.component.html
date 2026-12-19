@@ -75,6 +75,20 @@
                 </select>
             </div>
 
+            <div class="acquisition-fields" *ngIf="selectedGameLocationId">
+                <div class="form-group">
+                    <label for="gameAcquiredAt">Fecha de adquisición</label>
+                    <input id="gameAcquiredAt" type="date" [(ngModel)]="gameAcquiredAt" name="gameAcquiredAt" required>
+                </div>
+                <div class="form-group">
+                    <label for="gameAcquisitionType">Origen</label>
+                    <select id="gameAcquisitionType" [(ngModel)]="gameAcquisitionType" name="gameAcquisitionType">
+                        <option value="purchase">Compra</option>
+                        <option value="donation">Donación</option>
+                    </select>
+                </div>
+            </div>
+
             <div class="bgg-error" *ngIf="bggError">
                 ⚠️ {{bggError}}
             </div>

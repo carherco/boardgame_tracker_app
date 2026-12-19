@@ -5,7 +5,12 @@ import { ApiService } from '../../services/api.service';
 import { AuthService } from '../../services/auth.service';
 import { Router, RouterModule } from '@angular/router';
 
-import { GameLocation, Player } from '../../models/interfaces';
+import { AcquisitionType, Game, GameLocation, Player } from '../../models/interfaces';
+
+function todayIso(): string {
+  const d = new Date();
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+}
 
 @Component({
   selector: 'app-admin',
@@ -18,6 +23,8 @@ export class AdminComponent implements OnInit {
   newEvent = { title: '', date: '', time: '', location_id: '' };
   locations: GameLocation[] = [];
   selectedGameLocationId: number | null = null;
+  gameAcquiredAt: string = todayIso();
+  gameAcquisitionType: AcquisitionType = 'purchase';
   gameSearchQuery: string = '';
   searchResults: any[] = [];
   // Player management
@@ -146,13 +153,25 @@ export class AdminComponent implements OnInit {
     const admin = this.auth.getCurrentUser();
     if (!admin) return;
 
+    const locationId = this.selectedGameLocationId;
+    if (locationId && !this.gameAcquiredAt) {
+      this.bggError = 'Indica la fecha de adquisición del ejemplar';
+      return;
+    }
+
     this.api.addGame({
       ...gameData,
       admin_phone: admin.phone,
-      locationId: this.selectedGameLocationId
+      locationId,
+      ...(locationId ? { acquiredAt: this.gameAcquiredAt, acquisitionType: this.gameAcquisitionType } : {})
     }).subscribe({
-      next: () => {
-        alert(this.selectedGameLocationId ? 'Juego asociado a la sede' : 'Juego añadido a tu colección personal');
+      next: (game: Game) => {
+        if (locationId) {
+          const copies = game.copies?.filter(c => c.location.id === locationId).length ?? 0;
+          alert(copies > 1 ? `Ejemplar añadido a la sede (ya hay ${copies})` : 'Ejemplar añadido a la sede');
+        } else {
+          alert('Juego añadido a tu colección personal');
+        }
         this.searchResults = [];
         this.gameSearchQuery = '';
       },

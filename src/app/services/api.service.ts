@@ -1,7 +1,7 @@
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
-import { Player, Game, Event, GameLocation, PlayersStats } from '../models/interfaces';
+import { Player, Game, Event, GameLocation, PlayersStats, AcquisitionType } from '../models/interfaces';
 import { environment } from '../../environments/environment';
 
 @Injectable({
@@ -103,7 +103,7 @@ export class ApiService {
     return this.http.get<any[]>(`${this.apiUrl}/games/search?q=${query}`);
   }
 
-  addGame(game: Partial<Game> & { phone?: string, admin_phone?: string, locationId?: number | null }): Observable<Game> {
+  addGame(game: Partial<Game> & { phone?: string, admin_phone?: string, locationId?: number | null, acquiredAt?: string, acquisitionType?: AcquisitionType }): Observable<Game> {
     return this.http.post<Game>(`${this.apiUrl}/games/add`, game);
   }
 

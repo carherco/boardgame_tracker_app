@@ -3,8 +3,13 @@ import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { ApiService } from '../../../services/api.service';
-import { Event, Game, GameLocation, Player } from '../../../models/interfaces';
+import { AcquisitionType, Event, Game, GameLocation, Player } from '../../../models/interfaces';
 import { AuthService } from '../../../services/auth.service';
+
+function todayIso(): string {
+  const d = new Date();
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+}
 
 @Component({
   selector: 'app-session-record',
@@ -21,6 +26,8 @@ export class SessionRecordComponent implements OnInit {
   selectedShiftId: number | null = null;
   locations: GameLocation[] = [];
   selectedGameLocationId: number | null = null;
+  gameAcquiredAt: string = todayIso();
+  gameAcquisitionType: AcquisitionType = 'purchase';
 
   showBggModal = false;
   bggResults: any[] = [];
@@ -72,11 +79,15 @@ export class SessionRecordComponent implements OnInit {
     const user = this.auth.getCurrentUser();
     if (!user) return;
 
+    const locationId = user.isAdmin ? this.selectedGameLocationId : null;
+    if (locationId && !this.gameAcquiredAt) return;
+
     this.api.addGame({
       name: bggGame.name,
       bggId: bggGame.bggId,
       phone: user.phone,
-      locationId: user.isAdmin ? this.selectedGameLocationId : null
+      locationId,
+      ...(locationId ? { acquiredAt: this.gameAcquiredAt, acquisitionType: this.gameAcquisitionType } : {})
     }).subscribe({
       next: (game) => {
         this.selectedGame = game;

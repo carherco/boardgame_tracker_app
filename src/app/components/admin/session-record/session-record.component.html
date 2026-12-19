@@ -109,6 +109,20 @@
       </select>
     </label>
 
+    <ng-container *ngIf="auth.isAdmin() && selectedGameLocationId">
+      <label class="game-location-select">
+        Fecha de adquisición
+        <input type="date" [(ngModel)]="gameAcquiredAt" required>
+      </label>
+      <label class="game-location-select">
+        Origen
+        <select [(ngModel)]="gameAcquisitionType">
+          <option value="purchase">Compra</option>
+          <option value="donation">Donación</option>
+        </select>
+      </label>
+    </ng-container>
+
     <div class="bgg-results">
       <div *ngFor="let item of bggResults" (click)="importGame(item)" class="bgg-item">
         <span class="game-name">{{ item.name }}</span>

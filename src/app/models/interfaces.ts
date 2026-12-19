@@ -32,7 +32,19 @@ export interface Game {
   complexity?: number;
   itemType?: string;
   owners?: Player[];
+  /** Sedes con al menos un ejemplar (sin repetir) */
   locations?: GameLocation[];
+  copies?: GameCopy[];
+}
+
+export type AcquisitionType = 'purchase' | 'donation';
+
+/** Ejemplar de un juego en una sede (tabla game_locations) */
+export interface GameCopy {
+  id: number;
+  location: Pick<GameLocation, 'id' | 'name'>;
+  acquiredAt: string; // AAAA-MM-DD
+  acquisitionType: AcquisitionType;
 }
 
 export interface EventShift {
